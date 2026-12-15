@@ -9,6 +9,9 @@
   ];
   const ROOT = '../';
 
+  // shown as a live preview on the overview page → just the logo, no header/footer
+  if (window.self !== window.top) document.documentElement.classList.add('embed');
+
   const nav = document.querySelector('[data-pager]');
   if (!nav) return;
   const cur = Number(nav.dataset.pager) - 1;
@@ -26,6 +29,13 @@
     else el.href = ROOT + c.href;
     return el;
   };
+
+  const all = document.createElement('a');
+  all.className = 'all';
+  all.href = ROOT + 'index.html';
+  all.textContent = 'All';
+  all.title = 'All concepts';
+  nav.appendChild(all);
 
   const prev = item(cur - 1, '←', 'arrow');
   prev.setAttribute('aria-label', 'Previous concept');

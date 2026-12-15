@@ -2,10 +2,120 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Honestly Studio — Brand Proposal</title>
-<meta http-equiv="refresh" content="0; url=concept-01/index.html">
+<meta name="description" content="Honestly Studio 로고 & 브랜드 시스템 — 세 가지 제안">
+<style>
+  :root { --paper: #F3F0E8; --ink: #111111; --accent: #F04A1C; --line: rgba(17, 17, 17, .14); --pad: 20px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Bahnschrift", "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .top, .bottom {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: var(--pad);
+    font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .top b { font-size: 13px; letter-spacing: .04em; }
+  .bottom { opacity: .45; padding-top: 48px; }
+
+  .intro { padding: 24px var(--pad) 32px; }
+  .intro h1 { font-size: clamp(40px, 13vw, 96px); line-height: .9; letter-spacing: -.02em; font-weight: 700; }
+  .intro h1 em { font-style: normal; color: var(--accent); }
+  .intro p { margin-top: 16px; font-size: 14px; line-height: 1.6; opacity: .7; max-width: 30em; }
+
+  .grid { list-style: none; display: grid; gap: 36px; padding: 0 var(--pad); }
+  .card { display: block; color: inherit; text-decoration: none; outline: none; }
+  .preview {
+    position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+    border: 1px solid var(--line);
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  /* live page, shown as-is but not touchable: the whole card is the link */
+  .preview iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .card:active .preview { transform: scale(.98); }
+  .card:focus-visible .preview { border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .meta { display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; row-gap: 4px; align-items: baseline; padding-top: 14px; }
+  .num { font-size: 12px; letter-spacing: .08em; color: var(--accent); }
+  .name { font-size: 22px; font-weight: 700; letter-spacing: .01em; }
+  .go {
+    width: 44px; height: 44px; margin: -12px -10px -12px 0;   /* big tap target, small mark */
+    display: grid; place-items: center; font-size: 18px;
+    transition: transform .2s ease;
+  }
+  .tag, .desc { grid-column: 2 / 4; }
+  .tag { font-size: 12px; letter-spacing: .06em; opacity: .55; }
+  .desc { font-size: 14px; line-height: 1.55; opacity: .75; margin-top: 4px; }
+
+  @media (hover: hover) {
+    .card:hover .preview { border-color: var(--ink); }
+    .card:hover .go { transform: translateX(4px); color: var(--accent); }
+  }
+  @media (min-width: 900px) {
+    :root { --pad: 36px; }
+    .top, .bottom { font-size: 13px; }
+    .top b { font-size: 15px; }
+    .intro { padding: 48px var(--pad) 56px; }
+    .intro p { font-size: 16px; }
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  }
+</style>
 </head>
 <body>
-<a href="concept-01/index.html">Honestly Studio — Concept 01</a>
+<header class="top">
+  <b>Honestly Studio</b>
+  <span>Brand Proposal · 2026</span>
+</header>
+
+<section class="intro">
+  <h1>Honestly<em>,</em><br>3 Concepts</h1>
+  <p>영상 제작 · 촬영 · 크리에이터 스튜디오를 위한 세 가지 로고 시스템. 각 로고는 손끝에 반응합니다 — 눌러서 직접 만져 보세요.</p>
+</section>
+
+<main>
+  <ol class="grid">
+    <li>
+      <a class="card" href="concept-01/index.html">
+        <div class="preview"><iframe src="concept-01/index.html" title="Concept 01 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="meta">
+          <span class="num">01</span><span class="name">Caught</span><span class="go" aria-hidden="true">→</span>
+          <span class="tag">솔직히, 걸려들다</span>
+          <p class="desc">말풍선 프레임 속 Honestly. 탭하면 프레임이 터지듯 펼쳐지며 글자를 붙잡습니다.</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="concept-02/index.html">
+        <div class="preview"><iframe src="concept-02/index.html" title="Concept 02 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="meta">
+          <span class="num">02</span><span class="name">Ignite</span><span class="go" aria-hidden="true">→</span>
+          <span class="tag">솔직히, 타오르다</span>
+          <p class="desc">불꽃 프레임이 손그림처럼 끓어오르고, 좌우로 끌면 원근이 크게 기울어집니다.</p>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="concept-03/index.html">
+        <div class="preview"><iframe src="concept-03/index.html" title="Concept 03 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+        <div class="meta">
+          <span class="num">03</span><span class="name">Look</span><span class="go" aria-hidden="true">→</span>
+          <span class="tag">솔직히, 비추다</span>
+          <p class="desc">O가 눈이 됩니다. 시선이 향하는 곳에 숨어 있던 사람들이 드러납니다.</p>
+        </div>
+      </a>
+    </li>
+  </ol>
+</main>
+
+<footer class="bottom">
+  <span>© Honestly Studio</span>
+  <span>01 — 03</span>
+</footer>
 </body>
 </html>
