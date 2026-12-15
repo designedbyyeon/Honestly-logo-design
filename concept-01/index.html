@@ -41,16 +41,16 @@
 
 <svg id="stage" viewBox="-640 -420 1280 840" preserveAspectRatio="xMidYMid meet" aria-label="Honestly Studio logo. Click to burst it open.">
   <defs>
-    <!-- Illustrator-style "Roughen": noise-driven displacement; the seed is re-rolled a few times a second so the edges boil like a doodle -->
-    <filter id="rough" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-      <feTurbulence id="roughNoise" type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="1" result="noise"/>
-      <feDisplacementMap id="roughMap" in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    <!-- letters only: a faint, slow ink wobble (the frame's hand-drawn line is built in the script) -->
+    <filter id="ink" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence id="inkNoise" type="fractalNoise" baseFrequency="0.022" numOctaves="1" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </defs>
   <g id="world">
-    <g id="art" filter="url(#rough)">
+    <g id="art">
       <path id="frame" fill="#111111"/>
-      <g id="letters"></g>
+      <g id="letters" filter="url(#ink)"></g>
     </g>
   </g>
 </svg>
@@ -97,7 +97,38 @@ let burst = false, pressed = false, toggledAt = -1e9;
 let K = 340, C = 30;
 const KN = 70;                                           // tension between neighbouring corners
 const world = { s: new Spring(1, 260, 14), r: new Spring(0, 160, 16), shake: 0 };
-const rough = { scale: new Spring(5, 120, 12), base: 5 };
+
+/* ---- Hand-drawn line boil ----
+   Like cel animation: the outline is "redrawn" as 3 slightly different drawings that cycle ~6 times a second.
+   Each drawing gives every edge its own gentle bow and a slow wobble, and nudges every corner a hair —
+   no fine-grain noise, so it reads as a pen line rather than a filter. */
+const DRAWINGS = 3, BOIL_MS = 165;
+const drawings = Array.from({ length: DRAWINGS }, () => ({
+  edges: Array.from({ length: M }, () => ({
+    bow: rand(-2.6, 2.6),                                // the whole stroke leans in or out a little
+    w1: rand(70, 120), p1: rand(0, 6.3), a1: rand(.7, 1.4),   // long, lazy wobble
+    w2: rand(22, 34),  p2: rand(0, 6.3), a2: rand(.25, .55),  // small hand tremor
+  })),
+  corners: Array.from({ length: M }, () => [rand(-1.3, 1.3), rand(-1.3, 1.3)]),
+}));
+const INK_SEEDS = [3, 17, 41];
+let drawing = 0;
+
+function handDrawnPath(dr) {
+  const c = pts.map((p, i) => [p.x + dr.corners[i][0], p.y + dr.corners[i][1]]);
+  let d = `M${c[0][0].toFixed(1)} ${c[0][1].toFixed(1)}`;
+  for (let i = 0; i < M; i++) {
+    const [ax, ay] = c[i], [bx, by] = c[(i + 1) % M], e = dr.edges[i];
+    const ex = bx - ax, ey = by - ay, L = Math.hypot(ex, ey) || 1, nx = ey / L, ny = -ex / L;
+    const n = Math.max(2, Math.ceil(L / 9));
+    for (let k = 1; k <= n; k++) {
+      const s = k / n, along = s * L, env = Math.sin(Math.PI * s);          // wobble fades out at the corners
+      const off = e.bow * env + env * (e.a1 * Math.sin(along / e.w1 * 6.283 + e.p1) + e.a2 * Math.sin(along / e.w2 * 6.283 + e.p2));
+      d += `L${(ax + ex * s + nx * off).toFixed(1)} ${(ay + ey * s + ny * off).toFixed(1)}`;
+    }
+  }
+  return d + 'Z';
+}
 
 function goBurst() {
   burst = true; toggledAt = performance.now();
@@ -114,7 +145,6 @@ function goBurst() {
   });
   world.s.v = .92; world.s.vel += 2.5;
   world.shake = reduceMotion ? 0 : 8;
-  rough.scale.v = 11;                                    // edges spike for a moment, then calm back to the doodle line
 }
 
 function goRest() {
@@ -122,7 +152,6 @@ function goRest() {
   pts.forEach((p, i) => { [p.tx, p.ty] = ART.rest[i]; p.vx *= .3; p.vy *= .3; });
   letters.forEach(l => { [l.x.t, l.y.t] = l.it.rest; l.r.t = 0; });
   world.s.vel -= 1.5;
-  rough.scale.v = 8;
 }
 
 function toggle() { burst ? goRest() : goBurst(); }
@@ -152,9 +181,12 @@ function catchLetters(strength) {
       const ex = b.x - a.x, ey = b.y - a.y, len = Math.hypot(ex, ey) || 1;
       const nx = sgn * ey / len, ny = -sgn * ex / len;
       const support = l.it.hw * Math.abs(nx * cs + ny * sn) + l.it.hh * Math.abs(-nx * sn + ny * cs);
-      const pen = (x - a.x) * nx + (y - a.y) * ny + support;
-      if (pen <= 0) continue;
-      const t = Math.min(1, Math.max(0, ((x - a.x) * ex + (y - a.y) * ey) / (len * len)));
+      const dist = (x - a.x) * nx + (y - a.y) * ny, pen = dist + support;
+      const t = ((x - a.x) * ex + (y - a.y) * ey) / (len * len);
+      // only a real contact: the letter overlaps this edge's own span and sits right at it.
+      // (an unbounded edge line would also "touch" letters far away across the concave tail
+      //  and pin the tail corners for ~0.7s — that was the late-reacting point)
+      if (pen <= 0 || dist > support || t < 0 || t > 1) continue;
       const wa = 1 - t, wb = t, push = pen * strength / (wa * wa + wb * wb);
       a.x += nx * push * wa; a.y += ny * push * wa; b.x += nx * push * wb; b.y += ny * push * wb;
       a.vx += nx * push * wa * 2; a.vy += ny * push * wa * 2; b.vx += nx * push * wb * 2; b.vy += ny * push * wb * 2;
@@ -163,18 +195,16 @@ function catchLetters(strength) {
 }
 
 /* =================== Loop =================== */
-let last = performance.now(), boil = 0, seed = 1;
+let last = performance.now(), boil = 0;
 function loop(now) {
   const dt = Math.min(.033, (now - last) / 1000); last = now;
 
-  // doodle boil: new noise seed ~8 times a second
-  boil += dt;
-  if (boil > .125 && !reduceMotion) {
-    boil = 0; seed = (seed % 997) + 1;
-    $('roughNoise').setAttribute('seed', seed);
+  // line boil: flip to the next drawing ~6 times a second
+  boil += dt * 1000;
+  if (boil > BOIL_MS && !reduceMotion) {
+    boil = 0; drawing = (drawing + 1) % DRAWINGS;
+    $('inkNoise').setAttribute('seed', INK_SEEDS[drawing]);
   }
-  rough.scale.t = rough.base; rough.scale.step(dt);
-  $('roughMap').setAttribute('scale', Math.max(0, rough.scale.v).toFixed(2));
 
   letters.forEach(l => { l.x.step(dt); l.y.step(dt); l.r.step(dt); });
 
@@ -193,9 +223,7 @@ function loop(now) {
     if (catching) catchLetters(.6);
   }
 
-  let d = '';
-  pts.forEach((p, i) => { d += (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); });
-  $('frame').setAttribute('d', d + 'Z');
+  $('frame').setAttribute('d', handDrawnPath(drawings[drawing]));
 
   letters.forEach(l => {
     l.el.setAttribute('transform', `translate(${l.x.v.toFixed(2)} ${l.y.v.toFixed(2)}) rotate(${l.r.v.toFixed(2)})`);
