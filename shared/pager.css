@@ -39,3 +39,30 @@
   .pager .arrow:last-child { margin-left: 0; }
   .pager .all { margin-right: 4px; }
 }
+
+/* ===== Colour swap — base: logo #0D0D0D on #F9F9F9 · swapped: logo #FF4A1A on #0D0D0D =====
+   Logo shapes keep their drawn fill attributes; these rules repaint them from the tokens. */
+html[data-theme="inverse"] { --paper: #0D0D0D; --ink: #FF4A1A; --accent: #F9F9F9; }
+body { transition: background-color .35s ease, color .35s ease; }
+#stage [fill="#111111"] { fill: var(--ink); }                       /* logo body */
+#stage [fill="#FFFFFF"], #stage [fill="#F3F0E8"] { fill: var(--knock); } /* knocked-out letters, figures, counters */
+#stage path, #stage g { transition: fill .35s ease; }
+
+.swap {
+  pointer-events: auto;
+  display: inline-grid; place-items: center;
+  width: 32px; height: 32px; margin: -8px 0;
+  border: 1px solid currentColor; border-radius: 50%;
+  background: none; color: inherit; cursor: pointer;
+  opacity: .8; transition: opacity .15s, transform .35s ease;
+}
+.swap:hover, .swap:focus-visible { opacity: 1; }
+.swap:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+.swap svg { width: 16px; height: 16px; }
+html[data-theme="inverse"] .swap { transform: rotate(180deg); }
+.head-right { display: inline-flex; align-items: center; gap: 14px; }
+
+@media (max-width: 640px) {
+  .swap { width: 40px; height: 40px; margin: -12px -6px -12px 0; }
+  .head-right { gap: 10px; }
+}

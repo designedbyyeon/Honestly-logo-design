@@ -8,10 +8,11 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useOutsideClick } from "@/hooks/use-outside-click";
 import { cn } from "@/lib/utils";
 
-export type Design = { no: string; href: string; hint: string };
+export type Design = { no: string; href: string; hint: string; desc: string };
 
 const hashOf = (d: Design) => `#design-${d.no}`;
 
@@ -89,7 +90,7 @@ export function DesignCards({ designs }: { designs: Design[] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-foreground/40 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
           />
         )}
       </AnimatePresence>
@@ -109,9 +110,12 @@ export function DesignCards({ designs }: { designs: Design[] }) {
                 <motion.div layoutId={`title-${active.no}-${id}`}>
                   <Title no={active.no} />
                 </motion.div>
-                <Button variant="ghost" size="icon-lg" className="size-11 rounded-full" onClick={close} aria-label="닫기">
-                  <X className="size-5" />
-                </Button>
+                <div className="flex items-center gap-1">
+                  <ThemeToggle />
+                  <Button variant="ghost" size="icon-lg" className="size-11 rounded-full" onClick={close} aria-label="닫기">
+                    <X className="size-5" />
+                  </Button>
+                </div>
               </div>
 
               <motion.div layoutId={`preview-${active.no}-${id}`} className="relative min-h-0 flex-1 bg-background">
@@ -126,8 +130,10 @@ export function DesignCards({ designs }: { designs: Design[] }) {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0, transition: { delay: 0.15 } }}
                 exit={{ opacity: 0, transition: { duration: 0.05 } }}
-                className="flex shrink-0 items-center justify-between gap-3 border-t px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 md:px-6"
+                className="shrink-0 border-t px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-4 md:px-6"
               >
+                <p className="mb-3 text-sm leading-relaxed md:text-[15px]">{active.desc}</p>
+                <div className="flex items-center justify-between gap-3">
                 <span className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
                   <span className="size-2 shrink-0 animate-pulse rounded-full bg-signal" />
                   <span className="truncate">{active.hint}</span>
@@ -137,6 +143,7 @@ export function DesignCards({ designs }: { designs: Design[] }) {
                     전체 화면 <ArrowUpRight data-icon="inline-end" />
                   </a>
                 </Button>
+                </div>
               </motion.div>
             </motion.div>
           </div>
@@ -189,6 +196,7 @@ export function DesignCards({ designs }: { designs: Design[] }) {
                   <ArrowUpRight className="size-4" />
                 </span>
               </div>
+              <p className="px-2 pb-2 pt-1 text-sm leading-relaxed text-muted-foreground">{d.desc}</p>
             </motion.div>
           </li>
         ))}
