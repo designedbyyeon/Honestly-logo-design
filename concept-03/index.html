@@ -48,16 +48,23 @@
 <svg id="stage" viewBox="110 230 780 640" preserveAspectRatio="xMidYMid meet" aria-label="Honestly, Studio logo. The O is an eye: its beam follows the pointer and reveals the people it lands on.">
   <defs>
     <clipPath id="beamClip"><path id="beamClipPath"/></clipPath>
+    <!-- a faint hand-drawn boil: the noise is re-seeded a few times a second, like the other concepts -->
+    <filter id="boil" filterUnits="userSpaceOnUse" x="0" y="100" width="1000" height="900">
+      <feTurbulence id="noise" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
   </defs>
+  <g id="boiling" filter="url(#boil)">
   <g fill="#111111">
     <path id="letters"/>
     <path id="beam"/>
   </g>
   <!-- the world under the beam: only what the eye looks at shows up -->
   <g clip-path="url(#beamClip)">
-    <path id="figs" fill="#FFFFFF"/>
+    <path id="figs" fill="#F3F0E8"/>
   </g>
-  <path id="counter" fill="#FFFFFF"/>
+  <path id="counter" fill="#F3F0E8"/>
+  </g>
 </svg>
 
 <footer>
@@ -175,8 +182,15 @@ function frame(now) {
   const g = clamp(off / 380, -1, 1);
   $('counter').setAttribute('transform', `translate(${(g * 5).toFixed(2)} ${(Math.abs(g) * 2.5).toFixed(2)})`);
 
+  if (!reduceMotion && now >= nextBoil) {
+    $('noise').setAttribute('seed', 1 + Math.floor(Math.random() * 9999));
+    nextBoil = now + 1000 / BOIL_FPS;
+  }
+
   requestAnimationFrame(frame);
 }
+const BOIL_FPS = 6;
+let nextBoil = 0;
 requestAnimationFrame(frame);
 </script>
 </body>
