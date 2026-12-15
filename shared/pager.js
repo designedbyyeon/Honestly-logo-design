@@ -5,7 +5,7 @@
   const CONCEPTS = [
     { name: 'Caught', href: 'concept-01/index.html' },
     { name: 'Ignite', href: 'concept-02/index.html' },
-    { name: 'Coming soon', href: null },
+    { name: 'Look', href: 'concept-03/index.html' },
   ];
   const ROOT = '../';
 
