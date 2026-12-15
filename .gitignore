@@ -1,0 +1,5 @@
+# Source design files (.ai) — kept local, not published
+design/
+
+# Local Claude preview config
+.claude/
