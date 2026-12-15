@@ -39,298 +39,155 @@
   <span>Concept 01 — 솔직히, 걸려들다</span>
 </header>
 
-<svg id="stage" viewBox="-640 -400 1280 800" preserveAspectRatio="xMidYMid meet" aria-label="Honestly logo. Click to throw the letters into the net.">
+<svg id="stage" viewBox="-640 -420 1280 840" preserveAspectRatio="xMidYMid meet" aria-label="Honestly Studio logo. Click to burst it open.">
+  <defs>
+    <!-- Illustrator-style "Roughen": noise-driven displacement; the seed is re-rolled a few times a second so the edges boil like a doodle -->
+    <filter id="rough" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence id="roughNoise" type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="1" result="noise"/>
+      <feDisplacementMap id="roughMap" in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
   <g id="world">
-    <path id="frame" fill="#111111"/>
-    <g id="letters" fill="#FFFFFF"></g>
+    <g id="art" filter="url(#rough)">
+      <path id="frame" fill="#111111"/>
+      <g id="letters"></g>
+    </g>
   </g>
 </svg>
 
 <footer>
-  <span class="hint"><i class="dot"></i>Click · Tap · Space — 던져 보세요</span>
+  <span class="hint"><i class="dot"></i>Click · Tap · Space — 터트려 보세요</span>
   <nav class="pager" data-pager="1"></nav>
 </footer>
 <script src="../shared/pager.js"></script>
 
 <script>
-/* From design/logo_01/logo_01.ai, artboard 3.
-   rest = the fixed resting logo (bubble frame + letter centers), drawn exactly as designed.
-   glyphs: cx/cy = natural position (cy relative to the baseline), hw/hh = half size.
-   designNet = letter centers of the drawn caught state (one of the free layouts). */
-const ART = {"scale":1.25,"glyphs":[{"w":67.8,"h":70.35,"d":"M20.43 0.00L20.43 26.82L47.36 26.82L47.36 0.00L67.80 0.00L67.80 70.35L47.36 70.35L47.36 43.00L20.43 43.00L20.43 70.35L0.00 70.35L0.00 0.00L20.43 0.00","cx":-256.6,"cy":-43.5,"hw":42.4,"hh":44.0},{"w":58.64,"h":56.09,"d":"M19.48 27.99C19.48 37.14 23.10 42.89 29.27 42.89C35.33 42.89 39.06 37.14 39.06 27.99C39.06 18.41 35.33 12.67 29.27 12.67C23.10 12.67 19.48 18.52 19.48 27.99M29.27 0.00C47.26 0.00 58.64 10.75 58.64 27.99C58.64 45.02 47.26 56.09 29.27 56.09C11.39 56.09 0.00 45.44 0.00 28.10C0.00 11.18 11.39 0.00 29.27 0.00","cx":-163.3,"cy":-25.4,"hw":36.7,"hh":35.1},{"w":56.83,"h":54.81,"d":"M18.31 0.96L20.01 8.83L20.65 8.83C25.44 2.34 31.82 0.00 38.00 0.00C48.74 0.00 56.83 5.85 56.83 18.41L56.83 54.81L37.25 54.81L37.25 21.82C37.25 16.18 35.33 12.88 30.23 12.88C26.61 12.88 22.99 15.54 21.39 19.69L21.39 54.81L1.81 54.81L1.81 17.88L0.00 3.19L18.31 0.96","cx":-83.8,"cy":-37.5,"hw":35.5,"hh":34.3},{"w":54.28,"h":56.09,"d":"M35.76 21.82C36.19 14.26 33.63 11.17 28.42 11.17C24.80 11.17 19.90 13.52 19.26 22.14L35.76 21.82M19.16 30.86C19.69 39.27 26.18 43.21 35.44 43.21C42.57 43.21 48.43 41.51 52.68 39.70L51.62 51.94C45.34 54.92 37.04 56.09 31.50 56.09C13.52 56.09 0.00 46.93 0.00 28.10C0.00 11.71 12.13 0.00 29.38 0.00C46.30 0.00 54.28 9.58 54.28 22.46C54.28 24.59 53.85 28.52 53.32 30.86L19.16 30.86","cx":-4.0,"cy":-26.7,"hw":33.9,"hh":35.1},{"w":44.38,"h":56.09,"d":"M41.72 15.33C38.00 13.30 32.25 11.49 26.61 11.49C22.56 11.49 19.58 12.77 19.58 15.43C19.58 23.41 44.38 22.14 44.38 38.53C44.38 50.02 34.27 56.09 20.12 56.09C15.86 56.09 7.34 55.34 0.85 53.43L0.00 40.76C4.90 42.57 11.28 44.06 16.39 44.06C21.61 44.06 25.01 42.89 25.01 39.80C25.01 32.46 0.43 34.16 0.43 16.18C0.43 4.58 12.35 0.00 23.63 0.00C28.74 0.00 35.34 0.96 40.98 2.87L41.72 15.33","cx":64.0,"cy":-33.5,"hw":27.7,"hh":35.1},{"w":40.23,"h":69.07,"d":"M23.63 0.00L27.46 0.00L27.25 14.69L40.23 14.69L38.74 27.57L27.25 26.82L27.25 45.23C27.25 52.58 28.10 55.88 33.53 55.88C34.91 55.88 37.68 55.66 40.23 54.17L39.59 66.41C35.34 68.33 29.16 69.07 26.71 69.07C12.03 69.07 7.45 62.47 7.45 50.34L7.77 27.89L0.00 26.93L0.00 15.86L8.09 14.48L10.43 2.23L23.63 0.00","cx":125.3,"cy":-47.8,"hw":25.1,"hh":43.2},{"w":21.18,"h":75.78,"d":"M19.58 0.00L19.58 58.75L21.18 73.54L3.19 75.78L0.00 62.79L0.00 1.81L19.58 0.00","cx":172.1,"cy":-38.4,"hw":13.2,"hh":47.4},{"w":61.41,"h":74.93,"d":"M21.07 0.00L28.42 30.44C29.38 34.48 30.33 39.91 30.33 41.83L31.40 42.04L40.66 0.00L61.41 0.00L43.00 53.32C38.21 67.16 30.33 74.93 18.30 74.93C16.07 74.93 8.51 74.71 1.06 71.52L0.00 59.39C3.62 60.45 7.45 61.30 11.81 61.30C18.30 61.30 21.39 58.32 23.41 52.79L18.09 51.30L0.21 0.00L21.07 0.00","cx":232.2,"cy":-21.1,"hw":38.4,"hh":46.8},{"w":22.35,"h":36.08,"d":"M18.73 0.00C22.35 7.02 21.71 24.48 13.73 36.08L0.00 31.72C5.96 20.33 3.62 8.41 0.32 2.87L18.73 0.00","cx":285.0,"cy":1.5,"hw":14.0,"hh":22.5}],"rest":{"frame":[[-391.5,-37.7],[-315.2,-114.2],[127.1,-115.5],[348.0,-110.2],[391.5,23.1],[307.7,97.5],[246.8,95.6],[-260.3,86.2],[-342.4,115.5],[-336.3,75.2],[-356.5,59.4]],"letters":[[-250.5,-20.6],[-157.2,-2.5],[-77.7,-14.5],[2.1,-3.8],[70.1,-10.6],[131.4,-24.9],[178.2,-15.4],[238.3,1.9],[291.1,24.5]]},"designNet":[[-299.8,-49.0],[-65.3,-128.1],[93.1,-156.6],[277.5,-163.1],[-240.4,109.9],[-106.9,137.9],[3.4,155.0],[158.4,174.7],[319.5,46.9]]};
+/* From design/logo_01/logo_01.ai, artboard 3 — both states are drawn, nothing is generated.
+   items: "Honestly," (9, white, free) then "STUDIO" (6, black).
+     d     = outline, centered on the glyph's own centroid
+     rest  = [x, y] in the resting logo (upright)
+     burst = [x, y, rotation°] in the burst logo (same glyph, rotated — recovered by point matching)
+   rest / burst = the two frame outlines, vertex-for-vertex. */
+const ART = {"scale":1.0,"items":[{"d":"M-13.46 -35.09L-13.46 -8.27L13.46 -8.27L13.46 -35.09L33.90 -35.09L33.90 35.26L13.46 35.26L13.46 7.91L-13.46 7.91L-13.46 35.26L-33.90 35.26L-33.90 -35.09L-13.46 -35.09Z","hw":33.9,"hh":35.3,"ink":"#FFFFFF","free":true,"rest":[-209.07,-34.0],"burst":[-282.45,104.11,-28.18]},{"d":"M-8.82 2.82C-8.82 11.97 -5.20 17.72 0.97 17.72C7.03 17.72 10.76 11.97 10.76 2.82C10.76 -6.76 7.03 -12.51 0.97 -12.51C-5.20 -12.51 -8.82 -6.65 -8.82 2.82M0.97 -25.17C18.95 -25.17 30.34 -14.42 30.34 2.82C30.34 19.85 18.95 30.92 0.97 30.92C-16.91 30.92 -28.30 20.27 -28.30 2.93C-28.30 -14.00 -16.91 -25.17 0.97 -25.17Z","hw":30.3,"hh":30.9,"ink":"#FFFFFF","free":true,"rest":[-132.83,-24.6],"burst":[-249.6,-62.28,27.15]},{"d":"M-7.53 -22.74L-5.83 -14.86L-5.19 -14.86C-0.40 -21.35 5.98 -23.70 12.16 -23.70C22.91 -23.70 30.99 -17.84 30.99 -5.28L30.99 31.12L11.41 31.12L11.41 -1.88C11.41 -7.52 9.50 -10.82 4.39 -10.82C0.77 -10.82 -2.85 -8.16 -4.45 -4.01L-4.45 31.12L-24.03 31.12L-24.03 -5.82L-25.84 -20.50L-7.53 -22.74Z","hw":31.0,"hh":31.1,"ink":"#FFFFFF","free":true,"rest":[-70.01,-34.23],"burst":[-199.62,-185.63,-52.36]},{"d":"M2.49 -7.54C2.92 -15.10 0.36 -18.18 -4.85 -18.18C-8.47 -18.18 -13.36 -15.84 -14.00 -7.22L2.49 -7.54M-14.11 1.51C-13.58 9.91 -7.09 13.85 2.17 13.85C9.31 13.85 15.16 12.15 19.42 10.34L18.35 22.58C12.07 25.56 3.77 26.73 -1.76 26.73C-19.75 26.73 -33.27 17.58 -33.27 -1.26C-33.27 -17.65 -21.13 -29.36 -3.89 -29.36C13.03 -29.36 21.01 -19.78 21.01 -6.90C21.01 -4.77 20.59 -0.84 20.05 1.51L-14.11 1.51Z","hw":33.3,"hh":29.4,"ink":"#FFFFFF","free":true,"rest":[4.35,-16.31],"burst":[-62.72,-277.41,19.58]},{"d":"M20.08 -12.51C16.35 -14.53 10.61 -16.34 4.97 -16.34C0.92 -16.34 -2.06 -15.06 -2.06 -12.40C-2.06 -4.42 22.74 -5.69 22.74 10.70C22.74 22.19 12.63 28.26 -1.53 28.26C-5.78 28.26 -14.30 27.51 -20.79 25.60L-21.64 12.93C-16.75 14.74 -10.36 16.23 -5.25 16.23C-0.04 16.23 3.37 15.06 3.37 11.97C3.37 4.63 -21.22 6.33 -21.22 -11.65C-21.22 -23.26 -9.30 -27.83 1.99 -27.83C7.10 -27.83 13.69 -26.87 19.33 -24.96L20.08 -12.51Z","hw":22.7,"hh":28.3,"ink":"#FFFFFF","free":true,"rest":[55.94,-31.37],"burst":[108.21,-279.65,-19.06]},{"d":"M0.94 -30.13L4.78 -30.13L4.56 -15.44L17.55 -15.44L16.06 -2.57L4.56 -3.31L4.56 15.10C4.56 22.44 5.42 25.74 10.84 25.74C12.23 25.74 14.99 25.53 17.55 24.04L16.91 36.28C12.65 38.20 6.48 38.94 4.03 38.94C-10.66 38.94 -15.23 32.34 -15.23 20.21L-14.91 -2.25L-22.68 -3.21L-22.68 -14.27L-14.59 -15.66L-12.25 -27.90L0.94 -30.13Z","hw":22.7,"hh":38.9,"ink":"#FFFFFF","free":true,"rest":[107.71,-45.89],"burst":[229.04,-206.95,42.0]},{"d":"M8.99 -45.45L8.99 13.30L10.59 28.10L-7.40 30.33L-10.59 17.35L-10.59 -43.64L8.99 -45.45Z","hw":10.6,"hh":45.4,"ink":"#FFFFFF","free":true,"rest":[142.6,-26.36],"burst":[297.05,-96.27,6.4]},{"d":"M-2.44 -38.49L4.90 -8.05C5.86 -4.01 6.82 1.42 6.82 3.34L7.88 3.55L17.14 -38.49L37.90 -38.49L19.48 14.83C14.69 28.67 6.82 36.44 -5.21 36.44C-7.44 36.44 -15.00 36.22 -22.45 33.03L-23.51 20.90C-19.90 21.96 -16.06 22.81 -11.70 22.81C-5.21 22.81 -2.12 19.83 -0.10 14.30L-5.42 12.81L-23.30 -38.49L-2.44 -38.49Z","hw":37.9,"hh":38.5,"ink":"#FFFFFF","free":true,"rest":[183.44,-19.06],"burst":[235.66,39.13,-19.52]},{"d":"M10.54 -17.67C14.15 -10.64 13.52 6.81 5.53 18.41L-8.19 14.05C-2.23 2.66 -4.58 -9.26 -7.88 -14.79L10.54 -17.67Z","hw":14.2,"hh":18.4,"ink":"#FFFFFF","free":true,"rest":[229.93,-2.36],"burst":[184.08,158.34,8.54]},{"d":"M0.04 19.95C-3.45 19.95 -6.54 19.48 -9.23 18.55C-11.93 17.61 -14.14 16.24 -15.86 14.42C-17.58 12.61 -18.77 10.38 -19.43 7.74L-9.86 6.15C-9.46 7.47 -8.84 8.57 -7.99 9.47C-7.15 10.37 -6.03 11.05 -4.64 11.51C-3.25 11.97 -1.52 12.20 0.53 12.20C1.74 12.20 2.82 12.10 3.78 11.92C4.73 11.74 5.53 11.47 6.17 11.12C6.81 10.77 7.31 10.35 7.65 9.86C8.00 9.36 8.18 8.79 8.18 8.13C8.18 7.25 7.83 6.50 7.13 5.90C6.43 5.29 5.17 4.84 3.34 4.55L-5.57 3.07C-8.36 2.59 -10.69 1.85 -12.56 0.84C-14.43 -0.17 -15.82 -1.42 -16.74 -2.90C-17.66 -4.39 -18.11 -6.10 -18.11 -8.04C-18.11 -10.72 -17.38 -12.98 -15.91 -14.81C-14.45 -16.64 -12.38 -18.04 -9.70 -18.99C-7.02 -19.94 -3.89 -20.42 -0.29 -20.42C2.82 -20.42 5.62 -20.01 8.09 -19.18C10.57 -18.36 12.65 -17.10 14.34 -15.41C16.02 -13.73 17.23 -11.57 17.97 -8.92L8.67 -7.33C8.23 -8.65 7.60 -9.70 6.77 -10.49C5.95 -11.28 4.90 -11.85 3.64 -12.20C2.37 -12.54 0.90 -12.72 -0.79 -12.72C-2.92 -12.72 -4.64 -12.40 -5.96 -11.76C-7.28 -11.11 -7.94 -10.26 -7.94 -9.20C-7.94 -8.50 -7.76 -7.92 -7.42 -7.44C-7.07 -6.96 -6.54 -6.56 -5.82 -6.23C-5.11 -5.90 -4.24 -5.64 -3.21 -5.46L6.20 -3.92C9.02 -3.48 11.33 -2.77 13.13 -1.80C14.92 -0.83 16.25 0.41 17.11 1.91C17.98 3.41 18.41 5.19 18.41 7.25C18.41 10.00 17.65 12.31 16.15 14.20C14.65 16.09 12.51 17.52 9.74 18.49C6.98 19.46 3.74 19.95 0.04 19.95Z","hw":19.4,"hh":20.4,"ink":"#111111","free":false,"rest":[-93.25,94.01],"burst":[-9.71,329.37,-15.16]},{"d":"M-5.22 25.38L-5.22 -5.86L-18.48 -5.86L-18.48 -13.67L18.48 -13.67L18.48 -5.86L5.23 -5.86L5.23 25.38L-5.22 25.38Z","hw":18.5,"hh":25.4,"ink":"#111111","free":false,"rest":[-55.65,87.92],"burst":[24.98,313.65,-15.16]},{"d":"M-0.05 16.10C-3.83 16.10 -7.07 15.55 -9.76 14.45C-12.46 13.35 -14.54 11.66 -16.00 9.36C-17.47 7.07 -18.20 4.15 -18.20 0.59L-18.20 -23.61L-7.75 -23.61L-7.75 -0.23C-7.75 1.45 -7.53 2.90 -7.09 4.11C-6.65 5.32 -5.87 6.26 -4.76 6.92C-3.64 7.58 -2.03 7.91 0.06 7.91C2.07 7.91 3.65 7.58 4.79 6.92C5.92 6.26 6.72 5.32 7.18 4.11C7.64 2.90 7.87 1.45 7.87 -0.23L7.87 -23.61L18.10 -23.61L18.10 0.59C18.10 4.19 17.37 7.12 15.92 9.39C14.47 11.66 12.40 13.35 9.71 14.45C7.01 15.55 3.76 16.10 -0.05 16.10Z","hw":18.2,"hh":23.6,"ink":"#111111","free":false,"rest":[-15.56,97.86],"burst":[66.28,312.76,-15.16]},{"d":"M-10.44 9.83L-3.73 9.83C-1.20 9.83 0.88 9.37 2.51 8.45C4.14 7.53 5.35 6.26 6.14 4.63C6.93 3.00 7.33 1.10 7.33 -1.06L7.33 -2.93C7.33 -5.13 6.93 -7.05 6.14 -8.68C5.35 -10.31 4.14 -11.58 2.51 -12.48C0.88 -13.37 -1.20 -13.82 -3.73 -13.82L-10.44 -13.82L-10.44 9.83M-20.89 17.53L-20.89 -21.52L-3.56 -21.52C1.28 -21.52 5.27 -20.68 8.43 -18.99C11.58 -17.31 13.93 -14.99 15.47 -12.04C17.01 -9.08 17.78 -5.74 17.78 -2.00C17.78 0.79 17.35 3.37 16.48 5.76C15.62 8.14 14.31 10.20 12.55 11.94C10.79 13.69 8.57 15.05 5.90 16.04C3.22 17.03 0.07 17.53 -3.56 17.53L-20.89 17.53Z","hw":20.9,"hh":21.5,"ink":"#111111","free":false,"rest":[29.09,95.77],"burst":[108.83,299.07,-15.16]},{"d":"M-5.23 -19.52H5.23V19.52H-5.23ZZ","hw":5.2,"hh":19.5,"ink":"#111111","free":false,"rest":[56.77,93.78],"burst":[135.02,289.91,-15.16]},{"d":"M-0.01 11.14C2.15 11.14 4.00 10.69 5.54 9.77C7.08 8.85 8.26 7.56 9.09 5.89C9.91 4.22 10.33 2.23 10.33 -0.08L10.33 -1.95C10.33 -4.29 9.91 -6.30 9.09 -7.97C8.26 -9.64 7.08 -10.92 5.54 -11.82C4.00 -12.72 2.15 -13.17 -0.01 -13.17C-2.14 -13.17 -3.97 -12.72 -5.51 -11.82C-7.05 -10.92 -8.25 -9.64 -9.09 -7.97C-9.93 -6.30 -10.35 -4.29 -10.35 -1.95L-10.35 -0.08C-10.35 2.23 -9.93 4.22 -9.09 5.89C-8.25 7.56 -7.05 8.85 -5.51 9.77C-3.97 10.69 -2.14 11.14 -0.01 11.14M-0.01 19.17C-3.31 19.17 -6.27 18.66 -8.87 17.63C-11.47 16.61 -13.66 15.18 -15.44 13.34C-17.22 11.51 -18.58 9.38 -19.51 6.94C-20.45 4.50 -20.91 1.87 -20.91 -0.96C-20.91 -3.82 -20.45 -6.47 -19.51 -8.93C-18.58 -11.39 -17.22 -13.53 -15.44 -15.37C-13.66 -17.20 -11.48 -18.63 -8.90 -19.66C-6.31 -20.68 -3.35 -21.20 -0.01 -21.20C3.36 -21.20 6.34 -20.68 8.92 -19.66C11.51 -18.63 13.69 -17.20 15.47 -15.37C17.25 -13.53 18.59 -11.39 19.51 -8.93C20.43 -6.47 20.89 -3.82 20.89 -0.96C20.89 1.87 20.43 4.50 19.51 6.94C18.59 9.38 17.25 11.51 15.47 13.34C13.69 15.18 11.51 16.61 8.92 17.63C6.34 18.66 3.36 19.17 -0.01 19.17Z","hw":20.9,"hh":21.2,"ink":"#111111","free":false,"rest":[87.53,94.79],"burst":[164.98,282.84,-15.16]}],"rest":[[-61.5,-113.5],[96.8,-114.0],[264.8,-109.7],[297.9,-3.1],[234.2,56.4],[187.8,54.9],[-198.1,47.4],[-262.2,90.1],[-251.6,38.3],[-271.3,26.0],[-297.9,-51.8],[-239.9,-113.0]],"burst":[[-13.6,-343.3],[193.9,-349.9],[375.7,-172.0],[382.7,-89.6],[206.6,223.5],[11.0,279.8],[-163.6,330.5],[-149.5,261.3],[-330.6,181.9],[-382.7,81.6],[-301.9,-127.6],[-221.0,-336.7]]};
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
 const rand = (a, b) => a + Math.random() * (b - a);
-const randi = (a, b) => Math.floor(rand(a, b + 1));
-const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const G = ART.glyphs, NL = G.length, COMMA = NL - 1;
-const M = ART.rest.frame.length;                         // 11 corners, same as the drawn frame
-const PAD = 7;                                           // breathing room between letters and the edge
-// glyph metrics at the size the letters will have in the layout being built (bigger when caught)
-let GM = G;
-const zoomed = z => G.map(g => ({ ...g, cx: g.cx * z, cy: g.cy * z, hw: g.hw * z, hh: g.hh * z }));
+const M = ART.rest.length;
+const JITTER = 5;                                        // ± degrees each "Honestly," letter turns per burst
 
-/* =================== Shape generation =================== */
-
-// Walk a rectangle's perimeter clockwise from the left-middle, so vertex i of every shape
-// sits on the same side → band and net morph without twisting.
-function rectPoint(A, B, u) {
-  const per = 4 * A + 4 * B;
-  let d = ((u % 1) + 1) % 1 * per;
-  if (d < B) return [-A, -d];
-  d -= B; if (d < 2 * A) return [-A + d, -B];
-  d -= 2 * A; if (d < 2 * B) return [A, -B + d];
-  d -= 2 * B; if (d < 2 * A) return [A - d, B];
-  d -= 2 * A; return [-A, B - d];
-}
-
-// inverse of rectPoint: where on the perimeter (0..1) a point's direction lands
-function rectParam(A, B, x, y) {
-  const k = 1 / Math.max(Math.abs(x) / A, Math.abs(y) / B);
-  const px = x * k, py = y * k, per = 4 * A + 4 * B;
-  let d;
-  if (Math.abs(px + A) < 1e-6 && py <= 0) d = -py;                       // left, upper half
-  else if (Math.abs(py + B) < 1e-6) d = B + (px + A);                    // top
-  else if (Math.abs(px - A) < 1e-6) d = B + 2 * A + (py + B);            // right
-  else if (Math.abs(py - B) < 1e-6) d = 3 * B + 2 * A + (A - px);        // bottom
-  else d = 3 * B + 4 * A + (B - py);                                     // left, lower half
-  return d / per;
-}
-// where the drawn frame's corners sit around its perimeter — the free shapes reuse this rhythm
-const REST_U = (() => {
-  const A = Math.max(...ART.rest.frame.map(p => Math.abs(p[0]))), B = Math.max(...ART.rest.frame.map(p => Math.abs(p[1])));
-  return ART.rest.frame.map(([x, y]) => rectParam(A, B, x, y));
-})();
-function cutShape(A, B, wild) {
-  const off = rand(-.015, .015);
-  let poly = [];
-  for (let i = 0; i < M; i++) {
-    const u = off + (i + rand(-.32, .32)) / M * .5 + REST_U[i] * .5;
-    const [x, y] = rectPoint(A, B, u);
-    const k = rand(1 - wild * .25, 1 + wild);
-    poly.push([x * k + rand(-1, 1) * wild * 40, y * k + rand(-1, 1) * wild * 40]);
-  }
-  // flatten a few corners onto their neighbours' line → fewer visible angles
-  const flat = randi(1, 3);
-  for (let f = 0; f < flat; f++) {
-    const i = randi(0, M - 1), a = poly[(i + M - 1) % M], b = poly[(i + 1) % M], t = rand(.35, .65);
-    poly[i] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  }
-  return poly;
-}
-
-function signedArea(poly) {
-  let s = 0;
-  for (let i = 0; i < poly.length; i++) { const [x1, y1] = poly[i], [x2, y2] = poly[(i + 1) % poly.length]; s += x1 * y2 - x2 * y1; }
-  return s;
-}
-// how far a letter box at (x,y) sticks past edge (a→b); > 0 means it crosses the edge
-function edgePen(a, b, x, y, g, sgn) {
-  const ex = b[0] - a[0], ey = b[1] - a[1], len = Math.hypot(ex, ey) || 1;
-  const nx = sgn * ey / len, ny = -sgn * ex / len;     // outward normal
-  const t = ((x - a[0]) * ex + (y - a[1]) * ey) / (len * len);
-  const support = g.hw * Math.abs(nx) + g.hh * Math.abs(ny) + PAD;
-  const d = (x - a[0]) * nx + (y - a[1]) * ny;
-  return { pen: d + support, t, nx, ny, d, support };
-}
-function inside(poly, x, y) {
-  let c = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [xi, yi] = poly[i], [xj, yj] = poly[j];
-    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
-  }
-  return c;
-}
-function fits(poly, layout) {
-  const sgn = Math.sign(signedArea(poly)) || 1;
-  for (let k = 0; k < NL; k++) {
-    const [x, y] = layout[k];
-    if (!inside(poly, x, y)) return false;
-    for (let i = 0; i < poly.length; i++) {
-      const e = edgePen(poly[i], poly[(i + 1) % poly.length], x, y, GM[k], sgn);
-      if (e.t > -.05 && e.t < 1.05 && e.pen > 0) return false;
-    }
-  }
-  return true;
-}
-// cut shapes around the letters until one holds every letter with room to spare
-function frameAround(layout, marginX, marginY, wild) {
-  let maxX = 0, maxY = 0;
-  layout.forEach(([x, y], k) => { maxX = Math.max(maxX, Math.abs(x) + GM[k].hw); maxY = Math.max(maxY, Math.abs(y) + GM[k].hh); });
-  let grow = 1;
-  for (let tries = 0; tries < 80; tries++) {
-    const poly = cutShape(maxX * grow + marginX, maxY * grow + marginY, wild);
-    if (fits(poly, layout)) return poly;
-    if (tries % 4 === 3) grow += .04;
-  }
-  return cutShape(maxX * 1.5 + marginX, maxY * 1.5 + marginY, 0);
-}
-
-/* =================== Letter layouts =================== */
-// centers from baselines
-const centersFrom = bases => bases.map(([x, y], k) => [x, y + GM[k].cy]);
-function recenter(pos) {
-  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-  pos.forEach(([x, y], k) => { x0 = Math.min(x0, x - GM[k].hw); x1 = Math.max(x1, x + GM[k].hw); y0 = Math.min(y0, y - GM[k].hh); y1 = Math.max(y1, y + GM[k].hh); });
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  return pos.map(([x, y]) => [x - cx, y - cy]);
-}
-
-// caught: letters scattered to the edges, still read in order — split into rows
-function netLayout() {
-  const roll = Math.random();
-  if (roll < .2) {
-    // the drawn arrangement, loosened
-    return recenter(ART.designNet.map(([x, y]) => [x + rand(-18, 18), y + rand(-16, 16)]));
-  }
-  const rows = pick([2, 2, 3, 3]);
-  // cut points between letters (never right before the comma — it rides with the y)
-  const slots = []; for (let i = 1; i < COMMA; i++) slots.push(i);
-  let groups;
-  do {                                                   // no row longer than 5 (comma included) → it always reads as burst
-    const cuts = [];
-    while (cuts.length < rows - 1) { const c = pick(slots); if (!cuts.includes(c)) cuts.push(c); }
-    cuts.sort((a, b) => a - b);
-    groups = []; let s = 0;
-    [...cuts, NL].forEach(c => { groups.push([...Array(c - s).keys()].map(j => j + s)); s = c; });
-  } while (groups.some(g => g.length > 5));
-
-  const lineH = Math.max(...GM.map(g => g.hh)) * 2;
-  const gap = lineH * rand(1.0, 1.15);                  // rows packed close — the letters fill the bubble
-  const bases = [];
-  groups.forEach((idx, r) => {
-    const start = GM[idx[0]].cx, natural = GM[idx[idx.length - 1]].cx - start;
-    const spread = Math.min(rand(1.0, idx.length <= 2 ? 2.0 : 1.3), natural > 0 ? 600 / natural : 9);
-    const shift = rand(-40, 40);
-    const y = (r - (rows - 1) / 2) * gap;
-    idx.forEach(k => bases[k] = [(GM[k].cx - start) * spread, y + rand(-10, 10)]);
-    // center each row on its own, then nudge
-    const xs = idx.map(k => bases[k][0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2;
-    idx.forEach(k => bases[k][0] += -mid + shift);
-  });
-  return recenter(centersFrom(bases));
-}
-
-/* =================== Build DOM =================== */
+/* =================== Build =================== */
 class Spring {
   constructor(v, k, c) { this.v = v; this.t = v; this.vel = 0; this.k = k; this.c = c; }
   step(dt) { const a = this.k * (this.t - this.v) - this.c * this.vel; this.vel += a * dt; this.v += this.vel * dt; }
 }
-const letters = G.map((g, i) => {
-  const outer = document.createElementNS(SVGNS, 'g');
+const letters = ART.items.map(it => {
   const p = document.createElementNS(SVGNS, 'path');
-  p.setAttribute('d', g.d);
-  p.setAttribute('transform', `scale(${ART.scale}) translate(${-g.w / 2} ${-g.h / 2})`);
-  outer.appendChild(p);
-  $('letters').appendChild(outer);
-  return { el: outer, g, x: new Spring(0, 160, 14), y: new Spring(0, 160, 14), r: new Spring(0, 140, 11), s: new Spring(1, 300, 24) };
+  p.setAttribute('d', it.d);
+  p.setAttribute('fill', it.ink);
+  $('letters').appendChild(p);
+  const [x, y] = it.rest;
+  return { el: p, it, x: new Spring(x, 300, 23), y: new Spring(y, 300, 23), r: new Spring(0, 300, 23) };
 });
-const pts = Array.from({ length: M }, () => ({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }));
+const pts = ART.rest.map(([x, y]) => ({ x, y, vx: 0, vy: 0, tx: x, ty: y }));
 
 /* =================== State =================== */
-let caught = false, pressed = false;
-let K = 160, C = 15;
+let burst = false, pressed = false, toggledAt = -1e9;
+let K = 340, C = 30;
 const KN = 70;                                           // tension between neighbouring corners
-const world = { s: new Spring(1, 260, 14), r: new Spring(0, 120, 10), shake: 0 };
-let releasedAt = -1e9;
-const timers = [];
+const world = { s: new Spring(1, 260, 14), r: new Spring(0, 160, 16), shake: 0 };
+const rough = { scale: new Spring(5, 120, 12), base: 5 };
 
-function setTargets(poly, layout, tilt) {
-  pts.forEach((p, i) => { p.tx = poly[i][0]; p.ty = poly[i][1]; });
-  letters.forEach((l, i) => { l.x.t = layout[i][0]; l.y.t = layout[i][1]; l.r.t = rand(-tilt, tilt); });
-}
-
-function throwIntoNet() {
-  caught = true;
-  timers.splice(0).forEach(clearTimeout);
-  const zoom = rand(1.5, 1.7);                          // letters grow to nearly fill the bubble
-  GM = zoomed(zoom);
-  const layout = netLayout();
-  setTargets(frameAround(layout, rand(10, 26), rand(10, 26), rand(.04, .1)), layout, 6);
-  letters.forEach(l => { l.s.t = zoom; l.s.vel += 2; });
-  K = 340; C = 30;                                     // taut: snaps open, little overshoot
-  pts.forEach(p => { const a = Math.atan2(p.y, p.x); p.vx += Math.cos(a) * rand(250, 420); p.vy += Math.sin(a) * rand(250, 420); });
-  letters.forEach((l, i) => {
-    l.x.k = l.y.k = 300; l.x.c = l.y.c = 23;         // quick, one small overshoot into the net, then still
-    const dx = l.x.t - l.x.v, dy = l.y.t - l.y.v, len = Math.hypot(dx, dy) || 1;
-    const sp = rand(350, 600);
-    l.x.vel += dx / len * sp; l.y.vel += dy / len * sp;
-    l.r.vel += rand(-260, 260);
+function goBurst() {
+  burst = true; toggledAt = performance.now();
+  pts.forEach((p, i) => {
+    [p.tx, p.ty] = ART.burst[i];
+    const a = Math.atan2(p.y, p.x); p.vx += Math.cos(a) * rand(250, 420); p.vy += Math.sin(a) * rand(250, 420);
   });
-  world.s.v = .9; world.s.vel += 3;
-  world.r.vel += rand(-25, 25);
+  letters.forEach(l => {
+    const [x, y, r] = l.it.burst;
+    l.x.t = x; l.y.t = y;
+    l.r.t = r + (l.it.free ? rand(-JITTER, JITTER) : 0);
+    const dx = x - l.x.v, dy = y - l.y.v, len = Math.hypot(dx, dy) || 1, sp = rand(300, 520);
+    l.x.vel += dx / len * sp; l.y.vel += dy / len * sp;
+  });
+  world.s.v = .92; world.s.vel += 2.5;
   world.shake = reduceMotion ? 0 : 8;
+  rough.scale.v = 11;                                    // edges spike for a moment, then calm back to the doodle line
 }
 
-function release() {
-  caught = false;
-  timers.splice(0).forEach(clearTimeout);
-  setTargets(ART.rest.frame, ART.rest.letters, 0);    // always the drawn logo, exactly
-  GM = G;
-  letters.forEach(l => { l.s.t = 1; });
-  releasedAt = performance.now();
-  K = 360; C = 34;
-  pts.forEach(p => { p.vx *= .3; p.vy *= .3; });
-  letters.forEach(l => { l.x.k = l.y.k = 320; l.x.c = l.y.c = 30; l.r.vel += rand(-120, 120); });
+function goRest() {
+  burst = false; toggledAt = performance.now();
+  pts.forEach((p, i) => { [p.tx, p.ty] = ART.rest[i]; p.vx *= .3; p.vy *= .3; });
+  letters.forEach(l => { [l.x.t, l.y.t] = l.it.rest; l.r.t = 0; });
   world.s.vel -= 1.5;
+  rough.scale.v = 8;
 }
 
-function toggle() { caught ? release() : throwIntoNet(); }
+function toggle() { burst ? goRest() : goBurst(); }
 
 /* =================== Input =================== */
 const stage = $('stage');
-function toLocal(e) {
-  const pt = stage.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-  return pt.matrixTransform($('world').getScreenCTM().inverse());
-}
 stage.addEventListener('pointerdown', () => { pressed = true; world.s.t = .94; });
 window.addEventListener('pointerup', () => { if (!pressed) return; pressed = false; world.s.t = 1; toggle(); });
 window.addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('a')) return;  // Enter on a page link navigates instead
   if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (!e.repeat) toggle(); }
 });
 
-/* =================== Loop =================== */
-// a letter that reaches the edge pushes the net outward instead of passing through
+/* =================== Physics helpers =================== */
+function signedArea() {
+  let s = 0;
+  for (let i = 0; i < M; i++) { const a = pts[i], b = pts[(i + 1) % M]; s += a.x * b.y - b.x * a.y; }
+  return s;
+}
+// while flying, a letter that reaches the edge pushes the frame out instead of poking through
 function catchLetters(strength) {
-  const poly = pts.map(p => [p.x, p.y]);
-  const sgn = Math.sign(signedArea(poly)) || 1;
+  const sgn = Math.sign(signedArea()) || 1;
   letters.forEach(l => {
-    const x = l.x.v, y = l.y.v;
+    if (!l.it.free) return;                              // STUDIO sits outside the bubble by design
+    const x = l.x.v, y = l.y.v, th = l.r.v * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th);
     for (let i = 0; i < M; i++) {
       const a = pts[i], b = pts[(i + 1) % M];
-      const e = edgePen([a.x, a.y], [b.x, b.y], x, y, { hw: l.g.hw * l.s.v, hh: l.g.hh * l.s.v }, sgn);
-      if (e.pen <= 0) continue;                         // (outside a corner, both neighbouring edges push that corner)
-      const t = Math.min(1, Math.max(0, e.t));
-      const wa = 1 - t, wb = t, den = wa * wa + wb * wb;
-      const push = e.pen * strength / den;
-      a.x += e.nx * push * wa; a.y += e.ny * push * wa;
-      b.x += e.nx * push * wb; b.y += e.ny * push * wb;
-      a.vx += e.nx * push * wa * 2; a.vy += e.ny * push * wa * 2;
-      b.vx += e.nx * push * wb * 2; b.vy += e.ny * push * wb * 2;
+      const ex = b.x - a.x, ey = b.y - a.y, len = Math.hypot(ex, ey) || 1;
+      const nx = sgn * ey / len, ny = -sgn * ex / len;
+      const support = l.it.hw * Math.abs(nx * cs + ny * sn) + l.it.hh * Math.abs(-nx * sn + ny * cs);
+      const pen = (x - a.x) * nx + (y - a.y) * ny + support;
+      if (pen <= 0) continue;
+      const t = Math.min(1, Math.max(0, ((x - a.x) * ex + (y - a.y) * ey) / (len * len)));
+      const wa = 1 - t, wb = t, push = pen * strength / (wa * wa + wb * wb);
+      a.x += nx * push * wa; a.y += ny * push * wa; b.x += nx * push * wb; b.y += ny * push * wb;
+      a.vx += nx * push * wa * 2; a.vy += ny * push * wa * 2; b.vx += nx * push * wb * 2; b.vy += ny * push * wb * 2;
     }
   });
 }
 
-let last = performance.now();
+/* =================== Loop =================== */
+let last = performance.now(), boil = 0, seed = 1;
 function loop(now) {
   const dt = Math.min(.033, (now - last) / 1000); last = now;
-  // letters push the net only while caught or flying home; at rest the drawn frame is left untouched
-  const catching = caught || now - releasedAt < 700;
 
-  letters.forEach(l => { l.x.step(dt); l.y.step(dt); l.r.step(dt); l.s.step(dt); });
+  // doodle boil: new noise seed ~8 times a second
+  boil += dt;
+  if (boil > .125 && !reduceMotion) {
+    boil = 0; seed = (seed % 997) + 1;
+    $('roughNoise').setAttribute('seed', seed);
+  }
+  rough.scale.t = rough.base; rough.scale.step(dt);
+  $('roughMap').setAttribute('scale', Math.max(0, rough.scale.v).toFixed(2));
 
+  letters.forEach(l => { l.x.step(dt); l.y.step(dt); l.r.step(dt); });
+
+  // only while things are in flight; once settled the drawn frame is left exactly as designed
+  const catching = now - toggledAt < 650;
   const SUB = 3, h = dt / SUB;
   for (let s = 0; s < SUB; s++) {
     for (let i = 0; i < M; i++) {
       const p = pts[i], a = pts[(i - 1 + M) % M], b = pts[(i + 1) % M];
       const ex = p.x - p.tx, ey = p.y - p.ty;
       const lx = (a.x - a.tx) + (b.x - b.tx) - 2 * ex, ly = (a.y - a.ty) + (b.y - b.ty) - 2 * ey;
-      const fx = -K * ex + KN * lx - C * p.vx;
-      const fy = -K * ey + KN * ly - C * p.vy;
-      p.vx += fx * h; p.vy += fy * h;
+      p.vx += (-K * ex + KN * lx - C * p.vx) * h;
+      p.vy += (-K * ey + KN * ly - C * p.vy) * h;
     }
     for (const p of pts) { p.x += p.vx * h; p.y += p.vy * h; }
     if (catching) catchLetters(.6);
@@ -341,7 +198,7 @@ function loop(now) {
   $('frame').setAttribute('d', d + 'Z');
 
   letters.forEach(l => {
-    l.el.setAttribute('transform', `translate(${l.x.v.toFixed(1)} ${l.y.v.toFixed(1)}) rotate(${l.r.v.toFixed(2)}) scale(${l.s.v.toFixed(4)})`);
+    l.el.setAttribute('transform', `translate(${l.x.v.toFixed(2)} ${l.y.v.toFixed(2)}) rotate(${l.r.v.toFixed(2)})`);
   });
 
   world.s.step(dt); world.r.step(dt);
@@ -350,13 +207,6 @@ function loop(now) {
   $('world').setAttribute('transform', `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${world.r.v.toFixed(2)}) scale(${world.s.v.toFixed(3)})`);
 
   requestAnimationFrame(loop);
-}
-
-// start on the drawn logo
-{
-  setTargets(ART.rest.frame, ART.rest.letters, 0);
-  pts.forEach(p => { p.x = p.tx; p.y = p.ty; });
-  letters.forEach(l => { l.x.v = l.x.t; l.y.v = l.y.t; l.r.v = l.r.t; });
 }
 requestAnimationFrame(loop);
 </script>
