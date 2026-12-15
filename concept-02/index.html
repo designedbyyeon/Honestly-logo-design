@@ -43,7 +43,7 @@
 
 <svg id="stage" viewBox="-640 -400 1280 800" preserveAspectRatio="xMidYMid meet" aria-label="Honestly logo. Hover it and move left or right to swing the perspective.">
   <defs>
-    <!-- hand-drawn boil: the noise is re-seeded 12 times a second (like AE Turbulent Displace / Warp on twos) -->
+    <!-- hand-drawn boil: the noise is re-seeded 5 times a second (like AE Turbulent Displace / Warp on twos) -->
     <filter id="boil" filterUnits="userSpaceOnUse" x="-640" y="-400" width="1280" height="800">
       <feTurbulence id="noise" type="fractalNoise" baseFrequency="0.018 0.022" numOctaves="2" seed="1" result="n"/>
       <feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
@@ -78,7 +78,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const SCALE = 1.32, BASE_Y = 205;             // logo size and where its bottom edge sits
 const REACH = 1.22;                           // how far past the drawn extremes the pointer can push
-const BOIL_FPS = 12;
+const BOIL_FPS = 5;
 
 /* =================== Morph =================== */
 // t = 0 rest, t = -1 the left drawing (near side left), t = +1 the right drawing (near side right)
