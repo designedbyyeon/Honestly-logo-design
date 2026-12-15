@@ -3,9 +3,9 @@
    Usage: <nav class="pager" data-pager="1"></nav> + <script src="../shared/pager.js"></script> */
 (() => {
   const CONCEPTS = [
-    { name: 'Caught', href: 'concept-01/index.html' },
-    { name: 'Ignite', href: 'concept-02/index.html' },
-    { name: 'Look', href: 'concept-03/index.html' },
+    { name: 'Design 01', href: 'concept-01/index.html' },
+    { name: 'Design 02', href: 'concept-02/index.html' },
+    { name: 'Design 03', href: 'concept-03/index.html' },
   ];
   const ROOT = '../';
 
@@ -23,8 +23,8 @@
     const el = document.createElement(c && c.href && i !== cur ? 'a' : 'span');
     el.className = cls;
     el.textContent = label;
-    if (!c || !c.href) { el.classList.add('off'); if (c) el.title = `${num(i)} — ${c.name}`; return el; }
-    el.title = `${num(i)} — ${c.name}`;
+    if (!c || !c.href) { el.classList.add('off'); if (c) el.title = c.name; return el; }
+    el.title = c.name;
     if (i === cur) el.setAttribute('aria-current', 'page');
     else el.href = ROOT + c.href;
     return el;
