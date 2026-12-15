@@ -1,114 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Honestly, Studio — 로고 디자인 시안</title>
-<meta name="description" content="Honestly, Studio 로고 디자인 시안">
-<style>
-  :root { --paper: #F3F0E8; --ink: #111111; --accent: #F04A1C; --line: rgba(17, 17, 17, .14); --pad: 20px; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Bahnschrift", "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
-    -webkit-text-size-adjust: 100%;
-    -webkit-tap-highlight-color: transparent;
-    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  }
-  .top, .bottom {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-    padding: var(--pad);
-    font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
-  }
-  .top b { font-size: 13px; letter-spacing: .04em; }
-  .bottom { opacity: .45; padding-top: 48px; }
-
-  .intro { padding: 24px var(--pad) 32px; }
-  .intro h1 { font-size: clamp(40px, 13vw, 96px); line-height: .9; letter-spacing: -.02em; font-weight: 700; }
-  .intro h1 em { font-style: normal; color: var(--accent); }
-  .intro p { margin-top: 16px; font-size: 14px; line-height: 1.6; opacity: .7; max-width: 30em; }
-
-  .grid { list-style: none; display: grid; gap: 36px; padding: 0 var(--pad); }
-  .card { display: block; color: inherit; text-decoration: none; outline: none; }
-  .preview {
-    position: relative; aspect-ratio: 4 / 3; overflow: hidden;
-    border: 1px solid var(--line);
-    transition: transform .2s ease, border-color .2s ease;
-  }
-  /* live page, shown as-is but not touchable: the whole card is the link */
-  .preview iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
-  .card:active .preview { transform: scale(.98); }
-  .card:focus-visible .preview { border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 3px; }
-
-  .meta { display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; row-gap: 4px; align-items: baseline; padding-top: 14px; }
-  .num { font-size: 12px; letter-spacing: .08em; color: var(--accent); }
-  .name { font-size: 22px; font-weight: 700; letter-spacing: .01em; }
-  .go {
-    width: 44px; height: 44px; margin: -12px -10px -12px 0;   /* big tap target, small mark */
-    display: grid; place-items: center; font-size: 18px;
-    transition: transform .2s ease;
-  }
-
-
-
-
-  @media (hover: hover) {
-    .card:hover .preview { border-color: var(--ink); }
-    .card:hover .go { transform: translateX(4px); color: var(--accent); }
-  }
-  @media (min-width: 900px) {
-    :root { --pad: 36px; }
-    .top, .bottom { font-size: 13px; }
-    .top b { font-size: 15px; }
-    .intro { padding: 48px var(--pad) 56px; }
-    .intro p { font-size: 16px; }
-    .grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  }
-</style>
-</head>
-<body>
-<header class="top">
-  <b>Honestly Studio</b>
-  <span>Brand Proposal · 2026</span>
-</header>
-
-<section class="intro">
-  <h1>Honestly<em>,</em> Studio<br>로고 디자인 시안</h1>
-</section>
-
-<main>
-  <ol class="grid">
-    <li>
-      <a class="card" href="concept-01/index.html">
-        <div class="preview"><iframe src="concept-01/index.html" title="Design 01 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-        <div class="meta">
-          <span class="name">Design 01</span><span class="go" aria-hidden="true">→</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="concept-02/index.html">
-        <div class="preview"><iframe src="concept-02/index.html" title="Design 02 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-        <div class="meta">
-          <span class="name">Design 02</span><span class="go" aria-hidden="true">→</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="concept-03/index.html">
-        <div class="preview"><iframe src="concept-03/index.html" title="Design 03 미리보기" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-        <div class="meta">
-          <span class="name">Design 03</span><span class="go" aria-hidden="true">→</span>
-        </div>
-      </a>
-    </li>
-  </ol>
-</main>
-
-<footer class="bottom">
-  <span>© Honestly Studio</span>
-  <span>01 — 03</span>
-</footer>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F3F0E8" />
+    <meta name="description" content="Honestly, Studio 로고 디자인 시안" />
+    <title>Honestly, Studio — 로고 디자인 시안</title>
+    <script type="module" crossorigin src="./assets/index-CRX-4h1U.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dzggq7I6.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

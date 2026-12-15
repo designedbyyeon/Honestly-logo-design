@@ -3,3 +3,6 @@ design/
 
 # Local Claude preview config
 .claude/
+
+# Overview page build tooling
+site/node_modules/
