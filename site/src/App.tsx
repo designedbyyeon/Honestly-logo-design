@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { ColorSwitch } from "@/components/theme-toggle";
 import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { DesignCards, type Design } from "@/components/design-cards";
 
@@ -45,8 +45,8 @@ export default function App() {
       <header className="relative z-10 flex items-center justify-between px-5 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))] md:px-10 md:pt-8">
         <span className="text-sm font-semibold tracking-tight">Honestly, Studio</span>
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="tabular-nums">2026</Badge>
-          <ThemeToggle className="-mr-1.5" />
+          <Badge variant="outline" className="hidden tabular-nums sm:inline-flex">2026</Badge>
+          <ColorSwitch />
         </div>
       </header>
 

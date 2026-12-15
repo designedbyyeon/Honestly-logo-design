@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { ColorSwitch } from "@/components/theme-toggle";
 import { useOutsideClick } from "@/hooks/use-outside-click";
 import { cn } from "@/lib/utils";
 
@@ -111,7 +111,8 @@ export function DesignCards({ designs }: { designs: Design[] }) {
                   <Title no={active.no} />
                 </motion.div>
                 <div className="flex items-center gap-1">
-                  <ThemeToggle />
+                  <ColorSwitch compact className="sm:hidden" />
+                  <ColorSwitch className="hidden sm:inline-flex" />
                   <Button variant="ghost" size="icon-lg" className="size-11 rounded-full" onClick={close} aria-label="닫기">
                     <X className="size-5" />
                   </Button>

@@ -50,19 +50,33 @@ body { transition: background-color .35s ease, color .35s ease; }
 
 .swap {
   pointer-events: auto;
-  display: inline-grid; place-items: center;
-  width: 32px; height: 32px; margin: -8px 0;
-  border: 1px solid currentColor; border-radius: 50%;
-  background: none; color: inherit; cursor: pointer;
-  opacity: .8; transition: opacity .15s, transform .35s ease;
+  display: inline-flex; gap: 2px; padding: 3px; margin: -8px 0;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 999px;
+  text-transform: none; letter-spacing: .02em;
 }
-.swap:hover, .swap:focus-visible { opacity: 1; }
-.swap:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
-.swap svg { width: 16px; height: 16px; }
-html[data-theme="inverse"] .swap { transform: rotate(180deg); }
+.swap button {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 11px 0 5px; border: 0; border-radius: 999px;
+  background: none; color: inherit; font: inherit; font-size: 12px; cursor: pointer;
+  transition: background-color .25s, box-shadow .25s;
+}
+.swap button span { opacity: .55; transition: opacity .15s; }   /* swatches stay in full colour */
+.swap button:hover span, .swap button[aria-checked="true"] span { opacity: 1; }
+.swap button:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+.swap button[aria-checked="true"] {
+  background: var(--paper);
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 25%, transparent), 0 1px 2px rgb(0 0 0 / .08);
+}
+.swap i {                                   /* swatch: background colour with the logo colour inside */
+  display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15);
+}
+.swap i i { width: 7px; height: 7px; box-shadow: none; }
 .head-right { display: inline-flex; align-items: center; gap: 14px; }
 
 @media (max-width: 640px) {
-  .swap { width: 40px; height: 40px; margin: -12px -6px -12px 0; }
+  .swap { margin: -10px -6px -10px 0; }
+  .swap button { height: 32px; padding: 0 9px 0 6px; font-size: 11px; }
   .head-right { gap: 10px; }
+  .head-right > span:not(.swap) { display: none; }   /* "Design 0x" is already in the pager below */
 }
