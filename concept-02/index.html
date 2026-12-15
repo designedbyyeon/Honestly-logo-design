@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honestly Studio — Concept 02 · Ignite</title>
+<style>
+  :root { --paper: #F3F0E8; --ink: #111111; --accent: #F04A1C; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Bahnschrift", "DIN Alternate", "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  header, footer {
+    position: fixed; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 28px 36px;
+    font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    pointer-events: none; z-index: 2;
+  }
+  header { top: 0; }
+  footer { bottom: 0; }
+  header b { font-size: 15px; letter-spacing: .04em; }
+  .hint { display: inline-flex; gap: 10px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.8); opacity: .4; } }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  #stage.hot { cursor: ew-resize; }
+  .nav { pointer-events: auto; color: inherit; text-decoration: none; opacity: .55; }
+  .nav:hover { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <b>Honestly Studio</b>
+  <span>Concept 02 — 솔직히, 타오르다</span>
+</header>
+
+<svg id="stage" viewBox="-640 -400 1280 800" preserveAspectRatio="xMidYMid meet" aria-label="Honestly logo. Hover it and move left or right to swing the perspective.">
+  <defs>
+    <!-- hand-drawn boil: the noise is re-seeded 12 times a second (like AE Turbulent Displace / Warp on twos) -->
+    <filter id="boil" filterUnits="userSpaceOnUse" x="-640" y="-400" width="1280" height="800">
+      <feTurbulence id="noise" type="fractalNoise" baseFrequency="0.018 0.022" numOctaves="2" seed="1" result="n"/>
+      <feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g id="world">
+    <g id="boiling" filter="url(#boil)">
+      <g id="logo">
+        <path id="frame" fill="#111111"/>
+        <path id="letters" fill="#FFFFFF" fill-rule="evenodd"/>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<footer>
+  <span class="hint"><i class="dot"></i>Hover · Drag · ← → — 좌우로 흔들어 보세요</span>
+  <a class="nav" href="../">← All concepts</a>
+</footer>
+
+<script>
+/* From design/logo_02/logo_02.ai: the resting logo and its two drawn perspective extremes.
+   Every state has the same points in the same order, so the logo morphs point by point.
+   Coordinates are relative to the centre of the frame's bottom edge.
+   frame: 10 corners (0 bottom-left, 1 top-left, 2/4/6/8 flame tips, 3/5/7 notches, 9 bottom-right).
+   letters: H O N E S T L Y as path commands [type, ...coords]. */
+const ART = {"rest":{"frame":[[-241.12,0.0],[-241.12,-115.47],[-80.15,-236.34],[-104.44,-137.14],[111.26,-295.16],[66.15,-143.06],[195.84,-217.23],[155.8,-111.38],[241.12,-125.31],[151.24,0.0]],"letters":[[["M",-171.11,-29.91],["L",-182.23,-29.91],["L",-182.23,-62.99],["L",-197.17,-62.99],["L",-197.17,-29.91],["L",-208.2,-29.91],["L",-208.2,-103.66],["L",-197.17,-103.66],["L",-197.17,-73.26],["L",-182.23,-73.26],["L",-182.23,-103.66],["L",-171.11,-103.66],["L",-171.11,-29.91],["Z"]],[["M",-136.19,-39.38],["L",-136.19,-94.19],["L",-151.32,-94.19],["L",-151.32,-39.38],["L",-136.19,-39.38],["Z"],["M",-125.16,-36.65],["C",-125.16,-32.15,-127.39,-29.91,-131.86,-29.91],["L",-155.8,-29.91],["C",-160.16,-29.91,-162.35,-32.15,-162.35,-36.65],["L",-162.35,-96.87],["C",-162.35,-101.4,-160.16,-103.66,-155.8,-103.66],["L",-131.86,-103.66],["C",-127.39,-103.66,-125.16,-101.4,-125.16,-96.87],["L",-125.16,-36.65],["Z"]],[["M",-78.93,-29.91],["L",-88.59,-29.91],["L",-106.27,-76.33],["C",-105.79,-74.06,-105.56,-72.29,-105.56,-71.0],["L",-105.56,-29.91],["L",-116.3,-29.91],["L",-116.3,-103.66],["L",-106.64,-103.66],["L",-88.97,-58.18],["C",-89.44,-60.44,-89.68,-62.22,-89.68,-63.51],["L",-89.68,-103.66],["L",-78.93,-103.66],["L",-78.93,-29.91],["Z"]],[["M",-39.49,-29.91],["L",-70.07,-29.91],["L",-70.07,-103.66],["L",-39.77,-103.66],["L",-39.77,-93.9],["L",-59.05,-93.9],["L",-59.05,-72.37],["L",-42.46,-72.37],["L",-42.46,-62.8],["L",-59.05,-62.8],["L",-59.05,-39.66],["L",-39.49,-39.66],["L",-39.49,-29.91],["Z"]],[["M",3.4,-36.65],["C",3.4,-32.15,1.17,-29.91,-3.29,-29.91],["L",-25.49,-29.91],["C",-29.92,-29.91,-32.14,-32.15,-32.14,-36.65],["L",-32.14,-54.22],["L",-21.11,-54.22],["L",-21.11,-39.19],["L",-7.63,-39.19],["L",-7.63,-53.66],["L",-29.73,-74.58],["C",-31.33,-76.12,-32.14,-78.08,-32.14,-80.47],["L",-32.14,-96.87],["C",-32.14,-101.4,-29.92,-103.66,-25.49,-103.66],["L",-3.29,-103.66],["C",1.17,-103.66,3.4,-101.43,3.4,-96.97],["L",3.4,-80.47],["L",-7.63,-80.47],["L",-7.63,-94.37],["L",-21.11,-94.37],["L",-21.11,-81.04],["L",0.99,-60.21],["C",2.6,-58.7,3.4,-56.71,3.4,-54.22],["L",3.4,-36.65],["Z"]],[["M",44.21,-93.9],["L",32.05,-93.9],["L",32.05,-29.91],["L",21.07,-29.91],["L",21.07,-93.9],["L",8.91,-93.9],["L",8.91,-103.66],["L",44.21,-103.66],["L",44.21,-93.9],["Z"]],[["M",78.8,-29.91],["L",49.82,-29.91],["L",49.82,-103.66],["L",60.84,-103.66],["L",60.84,-39.76],["L",78.8,-39.76],["L",78.8,-29.91],["Z"]],[["M",122.44,-103.23],["L",112.68,-72.41],["C",111.49,-69.37,109.87,-64.23,107.83,-57.0],["L",107.83,-29.91],["L",96.75,-29.91],["L",96.75,-57.0],["C",96.25,-59.45,95.53,-62.05,94.59,-64.78],["C",92.92,-69.46,92.03,-72.01,91.9,-72.41],["L",82.19,-103.23],["C",82.16,-103.27,82.16,-103.41,82.19,-103.66],["L",93.55,-103.66],["L",102.36,-71.61],["L",111.13,-103.66],["L",122.44,-103.66],["C",122.44,-103.52,122.44,-103.37,122.44,-103.23],["Z"]]]},"left":{"frame":[[-230.98,0.0],[-230.98,-179.3],[-6.23,-251.17],[-36.31,-159.42],[179.9,-269.24],[130.31,-128.03],[214.17,-154.85],[190.53,-90.03],[230.98,-91.37],[206.22,0.0]],"letters":[[["M",-101.35,-42.15],["L",-119.32,-43.16],["L",-121.72,-88.95],["L",-146.78,-91.86],["L",-144.86,-44.6],["L",-164.84,-45.73],["L",-168.1,-150.68],["L",-149.01,-147.15],["L",-147.35,-106.11],["L",-122.45,-102.77],["L",-124.54,-142.61],["L",-107.27,-139.42],["L",-101.35,-42.15],["Z"]],[["M",-51.07,-51.39],["L",-56.81,-119.0],["L",-77.52,-122.51],["L",-72.32,-52.96],["L",-51.07,-51.39],["Z"],["M",-36.05,-46.89],["C",-35.54,-41.25,-38.21,-38.58,-44.16,-38.92],["L",-77.95,-40.83],["C",-84.47,-41.19,-87.98,-44.42,-88.39,-50.49],["L",-93.64,-128.56],["C",-94.01,-134.19,-91.02,-136.4,-84.73,-135.24],["L",-52.07,-129.19],["C",-46.3,-128.12,-43.22,-124.97,-42.73,-119.7],["L",-36.05,-46.89],["Z"]],[["M",20.37,-35.28],["L",9.51,-35.89],["L",-17.04,-92.16],["C",-16.21,-89.47,-15.71,-87.37,-15.56,-85.88],["L",-10.51,-37.02],["L",-23.86,-37.77],["L",-32.38,-125.54],["L",-20.69,-123.38],["L",5.38,-68.79],["C",4.55,-71.44,4.06,-73.5,3.9,-74.97],["L",-1.12,-119.75],["L",10.69,-117.57],["L",20.37,-35.28],["Z"]],[["M",61.12,-32.98],["L",30.01,-34.73],["L",20.11,-115.82],["L",50.31,-110.23],["L",51.66,-100.33],["L",32.75,-103.53],["L",35.66,-80.67],["L",52.11,-78.49],["L",53.47,-68.44],["L",36.98,-70.35],["L",40.22,-44.96],["L",59.68,-43.52],["L",61.12,-32.98],["Z"]],[["M",98.75,-37.61],["C",99.45,-33.07,97.92,-30.9,94.11,-31.11],["L",74.34,-32.23],["C",70.22,-32.46,67.8,-34.99,67.13,-39.79],["L",64.53,-58.36],["L",74.69,-57.34],["L",76.94,-41.75],["L",88.92,-40.87],["L",86.71,-55.57],["L",63.81,-79.17],["C",62.11,-80.95,61.08,-83.06,60.74,-85.5],["L",58.42,-102.11],["C",57.78,-106.64,59.51,-108.52,63.56,-107.77],["L",83.01,-104.17],["C",86.77,-103.47,88.95,-101.01,89.61,-96.77],["L",92.06,-80.92],["L",82.7,-82.29],["L",80.66,-95.88],["L",68.83,-97.89],["L",70.75,-84.59],["L",93.1,-61.34],["C",94.67,-59.7,95.65,-57.66,96.03,-55.2],["L",98.75,-37.61],["Z"]],[["M",122.06,-88.44],["L",112.92,-89.98],["L",122.91,-29.49],["L",114.29,-29.98],["L",104.38,-91.42],["L",94.61,-93.07],["L",93.17,-102.29],["L",120.57,-97.21],["L",122.06,-88.44],["Z"]],[["M",156.68,-27.58],["L",136.28,-28.73],["L",124.68,-96.45],["L",132.56,-94.99],["L",142.64,-37.44],["L",155.07,-36.52],["L",156.68,-27.58],["Z"]],[["M",172.64,-87.24],["L",171.61,-62.72],["C",171.37,-60.25,171.19,-56.02,171.09,-49.99],["L",175.54,-26.52],["L",168.52,-26.92],["L",164.09,-50.73],["C",163.37,-52.9,162.48,-55.2,161.44,-57.64],["C",159.61,-61.82,158.62,-64.1,158.47,-64.46],["L",147.24,-91.92],["C",147.22,-91.95,147.19,-92.07,147.18,-92.29],["L",154.61,-90.91],["L",165.3,-62.89],["L",165.7,-88.85],["L",172.57,-87.58],["C",172.61,-87.4,172.63,-87.29,172.64,-87.24],["Z"]]]},"right":{"frame":[[-241.12,0.0],[-214.4,-118.82],[-89.02,-264.58],[-124.58,-158.11],[84.34,-388.19],[20.26,-196.72],[177.49,-332.59],[118.23,-174.75],[241.12,-218.94],[101.09,0.0]],"letters":[[["M",-192.22,-34.25],["L",-199.21,-33.89],["L",-191.65,-70.15],["L",-200.76,-69.18],["L",-208.37,-33.41],["L",-214.98,-33.07],["L",-198.27,-110.43],["L",-191.74,-111.53],["L",-198.45,-80.04],["L",-189.35,-81.15],["L",-182.7,-113.05],["L",-175.8,-114.21],["L",-192.22,-34.25],["Z"]],[["M",-167.12,-46.42],["L",-155.19,-107.77],["L",-165.18,-106.23],["L",-177.24,-45.73],["L",-167.12,-46.42],["Z"],["M",-160.16,-43.74],["C",-161.17,-38.47,-163.22,-35.75,-166.3,-35.59],["L",-182.34,-34.76],["C",-185.19,-34.61,-186.08,-37.09,-185.05,-42.17],["L",-171.71,-107.98],["C",-170.75,-112.76,-168.87,-115.38,-166.07,-115.85],["L",-150.28,-118.5],["C",-147.26,-119.01,-146.21,-116.81,-147.15,-111.87],["L",-160.16,-43.74],["Z"]],[["M",-127.96,-37.57],["L",-135.27,-37.19],["L",-138.25,-90.8],["C",-138.39,-88.27,-138.6,-86.26,-138.87,-84.78],["L",-147.77,-36.55],["L",-155.46,-36.15],["L",-139.63,-120.3],["L",-132.85,-121.44],["L",-129.48,-71.16],["C",-129.35,-73.8,-129.15,-75.87,-128.88,-77.38],["L",-120.63,-123.49],["L",-112.68,-124.83],["L",-127.96,-37.57],["Z"]],[["M",-96.49,-39.2],["L",-121.12,-37.92],["L",-105.99,-125.96],["L",-82.16,-129.97],["L",-84.01,-118.41],["L",-99.39,-116.05],["L",-103.67,-90.56],["L",-90.38,-92.16],["L",-92.27,-80.43],["L",-105.6,-79.03],["L",-110.38,-50.59],["L",-94.49,-51.67],["L",-96.49,-39.2],["Z"]],[["M",-57.74,-50.19],["C",-58.6,-44.16,-61.07,-41.03,-65.11,-40.82],["L",-84.66,-39.81],["C",-88.44,-39.61,-89.86,-42.43,-88.95,-48.22],["L",-85.43,-70.59],["L",-76.06,-71.45],["L",-79.02,-52.12],["L",-67.2,-52.92],["L",-64.41,-71.8],["L",-79.43,-96.16],["C",-80.48,-97.88,-80.77,-100.2,-80.31,-103.12],["L",-77.19,-122.93],["C",-76.34,-128.33,-74.08,-131.33,-70.4,-131.95],["L",-51.38,-135.14],["C",-47.45,-135.81,-45.86,-133.39,-46.65,-127.87],["L",-49.6,-107.21],["L",-59.39,-105.91],["L",-56.84,-123.15],["L",-68.43,-121.36],["L",-70.92,-105.05],["L",-55.48,-81.01],["C",-54.31,-79.2,-53.96,-76.68,-54.42,-73.44],["L",-57.74,-50.19],["Z"]],[["M",-9.0,-129.94],["L",-20.75,-128.13],["L",-31.86,-42.54],["L",-42.49,-41.99],["L",-31.09,-126.54],["L",-42.24,-124.83],["L",-40.53,-136.97],["L",-7.43,-142.54],["L",-9.0,-129.94],["Z"]],[["M",16.67,-45.05],["L",-14.07,-43.46],["L",-1.92,-143.47],["L",9.12,-145.33],["L",-0.99,-58.17],["L",18.21,-59.47],["L",16.67,-45.05],["Z"]],[["M",76.43,-156.06],["L",61.2,-110.51],["C",59.41,-105.92,56.85,-98.24,53.51,-87.41],["L",49.8,-46.76],["L",36.87,-46.09],["L",40.77,-86.18],["C",40.55,-89.67,40.1,-93.33,39.42,-97.14],["C",38.22,-103.6,37.58,-107.09,37.5,-107.65],["L",31.27,-148.49],["C",31.24,-148.53,31.26,-148.72,31.33,-149.06],["L",43.62,-151.13],["L",49.17,-107.92],["L",63.33,-154.45],["L",76.48,-156.66],["C",76.45,-156.35,76.43,-156.15,76.43,-156.06],["Z"]]]}};
+
+const $ = id => document.getElementById(id);
+const rand = (a, b) => a + Math.random() * (b - a);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const SCALE = 1.32, BASE_Y = 205;             // logo size and where its bottom edge sits
+const REACH = 1.22;                           // how far past the drawn extremes the pointer can push
+const BOIL_FPS = 12;
+
+/* =================== Morph =================== */
+// t = 0 rest, t = -1 the left drawing (near side left), t = +1 the right drawing (near side right)
+const lerp = (a, b, t) => a + (b - a) * t;
+function pair(t) { return t < 0 ? [ART.left, -t] : [ART.right, t]; }
+
+/* =================== Boil (stepped at 12 fps) =================== */
+const tips = new Set([2, 4, 6, 8]), notches = new Set([3, 5, 7]);
+let boilFrame = [], boilLetters = [], nextBoil = 0;
+function reboil(energy) {
+  const a = (reduceMotion ? 0 : 1) * (1 + energy * 1.6);
+  boilFrame = ART.rest.frame.map((_, i) => {
+    if (tips.has(i)) return [rand(-5, 5) * a, rand(-9, 3) * a];      // flame tips lick upward
+    if (notches.has(i)) return [rand(-3, 3) * a, rand(-3, 3) * a];
+    return [rand(-1.5, 1.5) * a, rand(-1.5, 1.5) * a];               // base stays planted
+  });
+  boilLetters = ART.rest.letters.map(() => [rand(-1.3, 1.3) * a, rand(-1.3, 1.3) * a]);
+  if (!reduceMotion) {
+    $('noise').setAttribute('seed', Math.floor(rand(1, 9999)));
+    $('disp').setAttribute('scale', (6 + energy * 7).toFixed(1));
+  }
+}
+
+/* =================== Draw =================== */
+function draw(t) {
+  const [B, k] = pair(t), R = ART.rest;
+  let d = '';
+  R.frame.forEach((p, i) => {
+    const q = B.frame[i], j = boilFrame[i];
+    d += (i ? 'L' : 'M') + (lerp(p[0], q[0], k) + j[0]).toFixed(1) + ' ' + (lerp(p[1], q[1], k) + j[1]).toFixed(1);
+  });
+  $('frame').setAttribute('d', d + 'Z');
+
+  let L = '';
+  R.letters.forEach((cmds, li) => {
+    const other = B.letters[li], [jx, jy] = boilLetters[li];
+    cmds.forEach((c, ci) => {
+      L += c[0];
+      const o = other[ci];
+      for (let n = 1; n < c.length; n++) {
+        L += (n > 1 ? ' ' : '') + (lerp(c[n], o[n], k) + (n % 2 ? jx : jy)).toFixed(1);
+      }
+    });
+  });
+  $('letters').setAttribute('d', L);
+}
+
+/* =================== Input =================== */
+class Spring {
+  constructor(v, k, c) { this.v = v; this.t = v; this.vel = 0; this.k = k; this.c = c; }
+  step(dt) { const a = this.k * (this.t - this.v) - this.c * this.vel; this.vel += a * dt; this.v += this.vel * dt; }
+}
+const view = new Spring(0, 170, 13);          // a little overshoot → the swing feels thrown
+const stage = $('stage');
+$('logo').setAttribute('transform', `translate(0 ${BASE_Y}) scale(${SCALE})`);
+
+function toLogo(e) {
+  const pt = stage.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  return pt.matrixTransform($('logo').getScreenCTM().inverse());
+}
+// the hover zone is the resting logo plus room around it, so the swing never flickers off at the edges
+const ZONE = { x0: -330, x1: 330, y0: -420, y1: 60 };
+let dragging = false, keyT = null;
+function aim(e) {
+  const p = toLogo(e);
+  const over = dragging || (p.x > ZONE.x0 && p.x < ZONE.x1 && p.y > ZONE.y0 && p.y < ZONE.y1);
+  stage.classList.toggle('hot', over);
+  if (!over) { if (keyT === null) view.t = 0; return; }
+  keyT = null;
+  const u = Math.max(-1, Math.min(1, p.x / 250));
+  view.t = Math.sign(u) * Math.pow(Math.abs(u), .75) * REACH;   // reaches the extremes quickly
+}
+stage.addEventListener('pointermove', aim);
+stage.addEventListener('pointerdown', e => { dragging = e.pointerType !== 'mouse'; aim(e); });
+window.addEventListener('pointerup', e => { if (dragging) { dragging = false; view.t = 0; } });
+stage.addEventListener('pointerleave', () => { if (!dragging && keyT === null) { view.t = 0; stage.classList.remove('hot'); } });
+window.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Escape') return;
+  e.preventDefault();
+  if (e.key === 'Escape') keyT = 0;
+  else keyT = Math.max(-REACH, Math.min(REACH, (keyT ?? view.t) + (e.key === 'ArrowLeft' ? -.4 : .4)));
+  view.t = keyT;
+});
+
+/* =================== Loop =================== */
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.033, (now - last) / 1000); last = now;
+  view.step(dt);
+  if (now >= nextBoil) {
+    // the further the swing and the faster it moves, the harder the logo burns
+    const energy = Math.min(1, Math.abs(view.v) * .5 + Math.abs(view.vel) * .08);
+    reboil(energy);
+    nextBoil = now + 1000 / BOIL_FPS;
+  }
+  draw(view.v);
+  requestAnimationFrame(loop);
+}
+reboil(0);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
