@@ -31,9 +31,8 @@
   @keyframes pulse { 50% { transform: scale(1.8); opacity: .4; } }
   #stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
   #stage.hot { cursor: ew-resize; }
-  .nav { pointer-events: auto; color: inherit; text-decoration: none; opacity: .55; }
-  .nav:hover { opacity: 1; }
 </style>
+<link rel="stylesheet" href="../shared/pager.css">
 </head>
 <body>
 <header>
@@ -61,8 +60,9 @@
 
 <footer>
   <span class="hint"><i class="dot"></i>Hover · Drag · ← → — 좌우로 흔들어 보세요</span>
-  <a class="nav" href="../">← All concepts</a>
+  <nav class="pager" data-pager="2"></nav>
 </footer>
+<script src="../shared/pager.js"></script>
 
 <script>
 /* From design/logo_02/logo_02.ai: the resting logo and its two drawn perspective extremes.
